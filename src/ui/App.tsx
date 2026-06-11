@@ -4,6 +4,7 @@ import { HumanMessage } from "@langchain/core/messages";
 import { graph } from "../agent/graph";
 import { MessageItem } from "./MessageList";
 import { InputBar } from "./InputBar";
+import { debugLog } from "./debugLogger";
 import type { Message } from "./types";
 
 const threadConfig = { configurable: { thread_id: "local-cli-session-001" } };
@@ -26,6 +27,7 @@ export function App() {
     let agentText = "";
 
     try {
+      debugLog("USER", text);
       const stream = graph.streamEvents(
         { messages: [new HumanMessage(text)] },
         { ...threadConfig, version: "v2" }
@@ -48,22 +50,26 @@ export function App() {
         } else if (event.event === "on_tool_start") {
           const toolName = event.name ?? "tool";
           const input = JSON.stringify(event.data?.input ?? "");
+          debugLog("TOOL_START", { toolName, input: event.data?.input });
           setToolStatus({ id: nextId(), role: "tool", status: "running", toolName, content: input });
         } else if (event.event === "on_tool_end") {
           const toolName = event.name ?? "tool";
+          debugLog("TOOL_END", { toolName, output: event.data?.output });
           const doneMsg: Message = { id: nextId(), role: "tool", status: "done", toolName, content: "" };
           setToolStatus(null);
           setMessages(prev => [...prev, doneMsg]);
         } else if (event.event === "on_tool_error") {
           const toolName = event.name ?? "tool";
+          debugLog("TOOL_ERROR", { toolName, error: event.data?.error });
           const errMsg: Message = { id: nextId(), role: "tool", status: "error", toolName, content: String(event.data?.error ?? "") };
           setToolStatus(null);
           setMessages(prev => [...prev, errMsg]);
         }
       }
 
-      // 流结束，追加 agent 回复
+      // 流结束，追加 agent 回复并记录完整响应
       if (agentText) {
+        debugLog("AGENT", agentText);
         setMessages(prev => [...prev, { id: nextId(), role: "agent", content: agentText }]);
       }
     } catch (err) {
