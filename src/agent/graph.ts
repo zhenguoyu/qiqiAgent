@@ -7,8 +7,8 @@ import { makeToolNode } from "./nodes/tools";
 // 路由函数：纯 TS 判断，业务流程硬编码，禁止依赖 LLM 控制流转
 function routeAfterAgent(state: AgentState): string {
   const lastMsg = state.messages.at(-1);
-  const hasToolCall =
-    lastMsg instanceof AIMessage && (lastMsg.tool_calls?.length ?? 0) > 0;
+  // 用 tool_calls 字段判断，兼容 AIMessage 和 AIMessageChunk
+  const hasToolCall = Array.isArray((lastMsg as any)?.tool_calls) && (lastMsg as any).tool_calls.length > 0;
 
   // 未来扩展点：
   // if (state.needHumanReview) return "human_review";

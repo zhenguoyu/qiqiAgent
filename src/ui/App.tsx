@@ -73,6 +73,7 @@ export function App() {
         setMessages(prev => [...prev, { id: nextId(), role: "agent", content: agentText }]);
       }
     } catch (err) {
+      debugLog("ERROR", err instanceof Error ? err.message + "\n" + err.stack : String(err));
       setMessages(prev => [...prev, { id: nextId(), role: "agent", content: `错误: ${err instanceof Error ? err.message : String(err)}` }]);
     } finally {
       setStreaming("");

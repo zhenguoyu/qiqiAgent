@@ -1,0 +1,118 @@
+[07:28:02.253] [USER] 帮我在本目录写一个hello.txt文件, 写入"helloworld!"
+[07:28:22.491] [USER] hello
+[07:45:20.967] [USER] 帮我生成在本目录生成一个hello.txt文件, 并写入helloworld!
+[07:47:33.492] [USER] 帮我生成在本目录生成一个hello.txt文件, 并写入helloworld!
+[07:47:33.548] [EVENT] on_chain_start
+[07:47:33.566] [EVENT] on_chain_start
+[07:47:33.573] [EVENT] on_chain_end
+[07:47:33.577] [EVENT] on_chain_start
+[07:47:33.587] [EVENT] on_chat_model_start
+[07:47:39.807] [EVENT] on_chat_model_stream
+[07:47:39.809] [EVENT] on_chat_model_stream
+[07:47:39.810] [EVENT] on_chat_model_stream
+[07:47:39.811] [EVENT] on_chat_model_stream
+[07:47:39.997] [EVENT] on_chat_model_stream
+[07:47:39.998] [EVENT] on_chat_model_stream
+[07:47:39.999] [EVENT] on_chat_model_stream
+[07:47:40.169] [EVENT] on_chat_model_stream
+[07:47:40.170] [EVENT] on_chat_model_stream
+[07:47:40.171] [EVENT] on_chat_model_stream
+[07:47:40.172] [EVENT] on_chat_model_stream
+[07:47:40.190] [EVENT] on_chat_model_stream
+[07:47:40.248] [EVENT] on_chat_model_stream
+[07:47:40.768] [EVENT] on_chat_model_end
+[07:47:40.772] [EVENT] on_chain_start
+[07:47:40.774] [EVENT] on_chain_end
+[07:47:40.774] [EVENT] on_chain_end
+[07:47:40.779] [EVENT] on_chain_stream
+[07:47:40.780] [EVENT] on_chain_end
+[07:51:36.321] [USER] 帮我生成在本目录生成一个hello.txt文件, 并写入helloworld
+[07:51:36.382] [EVENT] on_chain_start
+[07:51:36.399] [EVENT] on_chain_start
+[07:51:36.408] [EVENT] on_chain_end
+[07:51:36.413] [EVENT] on_chain_start
+[07:51:36.426] [EVENT] on_chat_model_start
+[07:51:39.542] [EVENT] on_chat_model_stream
+[07:51:39.542] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[]"
+}
+[07:51:39.545] [EVENT] on_chat_model_stream
+[07:51:39.545] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":0,\"text\":\"\",\"type\":\"text\"}]"
+}
+[07:51:39.546] [EVENT] on_chat_model_stream
+[07:51:39.546] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"id\":\"tooluse_48S4qNQEPh0GSFsyvrTlxr\",\"input\":\"\",\"name\":\"write_file\",\"type\":\"tool_use\"}]"
+}
+[07:51:39.547] [EVENT] on_chat_model_stream
+[07:51:39.547] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\"\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.657] [EVENT] on_chat_model_stream
+[07:51:39.657] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\"{\\\"path\\\":\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.659] [EVENT] on_chat_model_stream
+[07:51:39.659] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\" \\\"hello.t\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.659] [EVENT] on_chat_model_stream
+[07:51:39.659] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\"xt\\\"\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.827] [EVENT] on_chat_model_stream
+[07:51:39.828] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\", \\\"c\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.829] [EVENT] on_chat_model_stream
+[07:51:39.829] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\"ont\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.864] [EVENT] on_chat_model_stream
+[07:51:39.865] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\"ent\\\":\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.866] [EVENT] on_chat_model_stream
+[07:51:39.866] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\" \\\"h\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.867] [EVENT] on_chat_model_stream
+[07:51:39.867] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[{\"index\":1,\"input\":\"elloworld\\\"}\",\"type\":\"input_json_delta\"}]"
+}
+[07:51:39.868] [EVENT] on_chat_model_stream
+[07:51:39.868] [STREAM_CONTENT] {
+  "type": "object",
+  "isArray": true,
+  "value": "[]"
+}
+[07:51:40.499] [EVENT] on_chat_model_end
+[07:51:40.502] [EVENT] on_chain_start
+[07:51:40.503] [EVENT] on_chain_end
+[07:51:40.507] [EVENT] on_chain_end
+[07:51:40.516] [EVENT] on_chain_stream
+[07:51:40.518] [EVENT] on_chain_end
