@@ -29,7 +29,10 @@ export function App() {
     try {
       debugLog("USER", text);
       const stream = graph.streamEvents(
-        { messages: [new HumanMessage(text)] },
+        {
+          messages: [new HumanMessage(text)],
+          allowedShellCommands: ["ls", "echo", "cat", "git", "bun", "pwd", "find", "grep", "curl", "node", "mkdir", "cp", "mv", "touch"],
+        },
         { ...threadConfig, version: "v2" }
       );
 
