@@ -13,7 +13,7 @@ export function getModel(name?: string): BaseChatModel {
   switch (name) {
     case "sonnet":
       return new ChatAnthropic({
-        model: "claude-sonnet-4-6",
+        model: "claude-sonnet-4-5",
         ...(anthropicBaseUrl && { clientOptions: { baseURL: anthropicBaseUrl } }),
         ...defaultModelParams,
       });

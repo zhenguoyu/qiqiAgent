@@ -1,5 +1,10 @@
 import { ToolNode } from "@langchain/langgraph/prebuilt";
-import { tools } from "../../tools/index";
+import { staticTools } from "../../tools/index";
+import { makeShellTool } from "../../tools/shell";
+import type { AgentState } from "../state";
 
-// 工具执行节点：由 LangGraph 内置 ToolNode 处理所有工具调用
-export const toolNode = new ToolNode(tools);
+// 工具执行节点：按 state 动态构建工具列表，确保 shell 白名单来自服务端 state
+export function makeToolNode(state: AgentState) {
+  const tools = [...staticTools, makeShellTool(state.allowedShellCommands)];
+  return new ToolNode(tools);
+}
