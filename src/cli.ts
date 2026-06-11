@@ -27,11 +27,15 @@ function prompt() {
 
       for await (const event of stream) {
         if (event.event === "on_chat_model_stream") {
-          const chunk = event.data?.chunk;
-          // content 可能是字符串或 ContentBlock[]，只处理字符串类型
-          const content = chunk?.content;
+          const content = event.data?.chunk?.content;
           if (typeof content === "string" && content) {
             process.stdout.write(content);
+          } else if (Array.isArray(content)) {
+            for (const block of content) {
+              if (block && typeof block === "object" && "text" in block && typeof block.text === "string") {
+                process.stdout.write(block.text);
+              }
+            }
           }
         }
       }
