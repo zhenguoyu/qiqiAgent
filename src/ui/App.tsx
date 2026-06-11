@@ -1,0 +1,95 @@
+import React, { useState, useCallback } from "react";
+import { Box, Text, Static } from "ink";
+import { HumanMessage } from "@langchain/core/messages";
+import { graph } from "../agent/graph";
+import { MessageItem } from "./MessageList";
+import { InputBar } from "./InputBar";
+import type { Message } from "./types";
+
+const threadConfig = { configurable: { thread_id: "local-cli-session-001" } };
+
+let idCounter = 0;
+const nextId = () => String(++idCounter);
+
+export function App() {
+  const [messages, setMessages] = useState<Message[]>([]);
+  const [streaming, setStreaming] = useState("");
+  const [toolStatus, setToolStatus] = useState<Message | null>(null);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleSubmit = useCallback(async (text: string) => {
+    // 追加用户消息
+    setMessages(prev => [...prev, { id: nextId(), role: "user", content: text }]);
+    setIsLoading(true);
+    setStreaming("");
+
+    let agentText = "";
+
+    try {
+      const stream = graph.streamEvents(
+        { messages: [new HumanMessage(text)] },
+        { ...threadConfig, version: "v2" }
+      );
+
+      for await (const event of stream) {
+        if (event.event === "on_chat_model_stream") {
+          const content = event.data?.chunk?.content;
+          if (typeof content === "string" && content) {
+            agentText += content;
+            setStreaming(agentText);
+          } else if (Array.isArray(content)) {
+            for (const block of content) {
+              if (block && typeof block === "object" && "text" in block && typeof block.text === "string" && block.text) {
+                agentText += block.text;
+                setStreaming(agentText);
+              }
+            }
+          }
+        } else if (event.event === "on_tool_start") {
+          const toolName = event.name ?? "tool";
+          const input = JSON.stringify(event.data?.input ?? "");
+          setToolStatus({ id: nextId(), role: "tool", status: "running", toolName, content: input });
+        } else if (event.event === "on_tool_end") {
+          const toolName = event.name ?? "tool";
+          const doneMsg: Message = { id: nextId(), role: "tool", status: "done", toolName, content: "" };
+          setToolStatus(null);
+          setMessages(prev => [...prev, doneMsg]);
+        } else if (event.event === "on_tool_error") {
+          const toolName = event.name ?? "tool";
+          const errMsg: Message = { id: nextId(), role: "tool", status: "error", toolName, content: String(event.data?.error ?? "") };
+          setToolStatus(null);
+          setMessages(prev => [...prev, errMsg]);
+        }
+      }
+
+      // 流结束，追加 agent 回复
+      if (agentText) {
+        setMessages(prev => [...prev, { id: nextId(), role: "agent", content: agentText }]);
+      }
+    } catch (err) {
+      setMessages(prev => [...prev, { id: nextId(), role: "agent", content: `错误: ${err instanceof Error ? err.message : String(err)}` }]);
+    } finally {
+      setStreaming("");
+      setToolStatus(null);
+      setIsLoading(false);
+    }
+  }, []);
+
+  return (
+    <Box flexDirection="column">
+      {/* 已完成消息，只增不重渲 */}
+      <Static items={messages}>
+        {(msg) => <MessageItem key={msg.id} message={msg} />}
+      </Static>
+
+      {/* 工具执行中状态 */}
+      {toolStatus && <MessageItem message={toolStatus} />}
+
+      {/* 流式输出中的 agent 回复 */}
+      {streaming ? <Text>{streaming}</Text> : null}
+
+      {/* 固定底部输入框 */}
+      <InputBar isDisabled={isLoading} onSubmit={handleSubmit} />
+    </Box>
+  );
+}
