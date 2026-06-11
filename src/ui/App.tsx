@@ -37,7 +37,16 @@ export function App() {
       );
 
       for await (const event of stream) {
-        if (event.event === "on_chat_model_stream") {
+        if (event.event === "on_chat_model_start") {
+          // 记录提交给 LLM 的完整输入（messages + tools schema）
+          debugLog("LLM_INPUT", {
+            messages: event.data?.input?.messages?.map((m: any) => ({
+              role: m._getType?.() ?? m.type,
+              content: typeof m.content === "string" ? m.content.slice(0, 200) : m.content,
+            })),
+            tools: event.data?.input?.tools?.map((t: any) => t.function?.name ?? t.name),
+          });
+        } else if (event.event === "on_chat_model_stream") {
           const content = event.data?.chunk?.content;
           if (typeof content === "string" && content) {
             agentText += content;
