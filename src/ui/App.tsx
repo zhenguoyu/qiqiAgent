@@ -50,6 +50,11 @@ export function App() {
               }
             }
           }
+        } else if (event.event === "on_chat_model_end") {
+          const toolCalls = event.data?.output?.tool_calls;
+          if (Array.isArray(toolCalls) && toolCalls.length > 0) {
+            debugLog("AGENT_THINKING", toolCalls);
+          }
         } else if (event.event === "on_tool_start") {
           const toolName = event.name ?? "tool";
           const input = JSON.stringify(event.data?.input ?? "");
